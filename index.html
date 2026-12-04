@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAIReD and HyperReID: Video Re-Identification of Everyday Objects</title>
+<meta name="description" content="Beyond People and Vehicles: Generalizable Video Re-Identification of Everyday Objects. A video benchmark and a method for finding the same object again when someone else is carrying it.">
+<meta property="og:title" content="Beyond People and Vehicles: Generalizable Video Re-Identification of Everyday Objects">
+<meta property="og:description" content="The PAIReD benchmark and the HyperReID method.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2315191e'/><rect x='7' y='7' width='18' height='18' fill='none' stroke='%23ffc61a' stroke-width='4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400..800&display=swap">
+<link rel="stylesheet" href="static/css/style.css?v=4">
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top"><i></i>PAIReD</a>
+  <div class="links"><a href="#overview">Overview</a><a href="#dataset">Dataset</a><a href="#method">Method</a><a href="#new">Comparison</a><a href="#results">Results</a></div>
+</div></nav>
+
+<header id="top" class="hero"><div class="wrap">
+  <h1>Beyond People and Vehicles: Generalizable Video <span class="nb">Re-Identification</span> of Everyday Objects</h1>
+  <p class="authors">Susim Roy <span></span> Nikhil Kumar Jangamreddy <span></span> Vishal M. Patel</p>
+  <p class="affil">Johns Hopkins University</p>
+  <div class="btns">
+    <a class="btn solid" href="#dataset">See the videos</a>
+    <a class="btn" href="#method">Try the method</a>
+  </div>
+</div>
+<div class="strip" id="hero-strip"><div class="wrap">
+  <p class="strip-title">One skateboard. Four people. Is it the same object?</p>
+  <div class="clips four" id="hero-clips"></div>
+  <p class="cap light">The yellow box is the tracked object. ReID has to match these four tracklets by the object alone, even though a different person carries it each time.</p>
+</div></div></header>
+
+<main>
+<section id="overview"><div class="wrap">
+  <h2>Overview</h2>
+  <p class="lead">Re-identification (ReID) works well for <b>persons</b> and <b>vehicles</b>, the classes it is trained on. Open-world video needs ReID for any object, with no category label. Carried objects are a hard case: the same object comes back with a different carrier, at a different range, and often from a category never seen in training.</p>
+  <div class="two">
+    <div class="card"><p class="tagline">The benchmark</p><h3>PAIReD</h3><p>A synthetic video ReID benchmark. Each object identity is carried by several different people, across cameras and viewpoints, at close range and at long range (up to 1,000 m).</p>
+      <div class="nums in"><div><b>300</b><span>object identities</span></div><div><b>21</b><span>object categories</span></div><div><b>1,200</b><span>video tracklets</span></div></div></div>
+    <div class="card"><p class="tagline">The method</p><h3>HyperReID</h3><p>An end-to-end pipeline for generalizable object ReID. It tracks the carried object, crops it into a tracklet, and uses a hypernetwork to adapt the backbone to each tracklet. This lets it re-identify objects from categories never seen in training, with no category label at test time.</p></div>
+  </div>
+</div></section>
+
+<section id="dataset" class="dark"><div class="wrap">
+  <h2>The PAIReD dataset</h2>
+  <p class="lead">Sample tracklets from PAIReD. Each identity appears with different carriers, cameras and viewpoints.</p>
+  <div class="tabs" role="tablist" data-tabs="ds">
+    <button role="tab" aria-selected="true" data-for="ds-same">Same object, different people</button>
+    <button role="tab" aria-selected="false" data-for="ds-swap">Same person, different objects</button>
+  </div>
+  <div id="ds-same" class="panel">
+    <div class="bar"><div class="chips" id="obj-chips"></div></div>
+    <div class="bar toggles">
+      <label><input type="checkbox" id="t-box" checked> Show tracking box</label>
+      <label><input type="checkbox" id="t-crop" checked> Show tracklet crops</label>
+      <span class="pill" id="obj-pill"></span>
+    </div>
+    <div class="clips four" id="obj-clips"></div>
+  </div>
+  <div id="ds-swap" class="panel" hidden>
+    <p class="cap light">One person, four different objects. Press a name to swap the object and keep the person and place.</p>
+    <div class="swaps" id="swaps"></div>
+  </div>
+
+  <h3>Near and far</h3>
+  <p class="cap light">940 videos are close range and 260 are long range. Long-range videos by distance:</p>
+  <div id="range-chart" class="hbars narrow"></div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <h2>How HyperReID works</h2>
+  <p class="lead">Step through the pipeline on one duffel bag. Duffel bags are an unseen category: none were in training. The boxes, crops, category mix and matches are real outputs of our model.</p>
+  <div class="steps">
+    <ol id="step-list" role="tablist" aria-label="Method steps"></ol>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+  <div class="stepnav"><button class="btn" id="prev">Back</button><button class="btn solid" id="next">Next step</button><button class="btn" id="auto">Play all</button></div></div></section>
+
+<section id="new" class="tint"><div class="wrap">
+  <h2>Compared with other methods</h2>
+  <div class="scroll"><table class="cmp"><thead><tr><th>Method family</th><th>Works on video</th><th>Built for unseen categories</th><th>No example photos needed</th><th>Adapts to each input</th></tr></thead><tbody>
+    <tr><td>Visual prompting <small>VICP</small></td><td class="n">No</td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td></tr>
+    <tr><td>Meta-learning <small>MGOR</small></td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">No</td></tr>
+    <tr><td>Video person ReID, fixed adapters <small>TF-CLIP, VSLA-CLIP</small></td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td><td class="n">No</td></tr>
+    <tr><td>Video person ReID, expert routing <small>HAMoBE</small></td><td class="y">Yes</td><td class="n">No</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+    <tr class="us"><td>HyperReID <small>ours</small></td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <h2>Results</h2>
+  <p class="lead">PAIReD, open-category test: every query comes from a category unseen in training. Numbers are percentages from the paper. <b>Bold</b> is best, <u>underlined</u> is second.</p>
+  <div class="scroll" id="p-table"></div>
+</div></section></main>
+<footer><div class="wrap"><p>Videos on this page are synthetic: the carried objects are generated. They are shown for research only.</p></div></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="static/data/media.js?v=4"></script><script src="static/data/model.js?v=4"></script><script src="static/js/results.js?v=4"></script><script src="static/js/app.js?v=4"></script>
+</body></html>
