@@ -60,12 +60,11 @@ function hbars(root, rows, o = {}) {
 /* ---------- hero and dataset ---------- */
 const heroObj = M.objects.find(o => o.cat === 'skateboard');
 heroObj.clips.forEach((id, i) => $('#hero-clips').append(clip(id, { who: 'ABCD'[i] })));
-const tBox = $('#t-box'), tCrop = $('#t-crop'), oc = $('#obj-clips');
+const tBox = $('#t-box'), oc = $('#obj-clips');
 chips($('#obj-chips'), M.objects.map(o => o.name), i => {
-  const o = M.objects[i]; drop(oc); o.clips.forEach(id => oc.append(clip(id, { boxIf: () => tBox.checked, crops: true, cropsIf: () => tCrop.checked })));
+  const o = M.objects[i]; drop(oc); o.clips.forEach(id => oc.append(clip(id, { boxIf: () => tBox.checked, crops: true })));
   const p = $('#obj-pill'); p.className = 'pill ' + (o.unseen ? 'unseen' : 'seen'); p.textContent = o.unseen ? 'Unseen category: test only' : 'Seen category: used in training';
 });
-tCrop.onchange = () => $$('.clip', oc).forEach(d => { if (d._crops) d._crops.hidden = !tCrop.checked; });
 M.swaps.forEach(s => {
   const d = el('div', 'swap'), c = el('div', 'chips'), h = el('div'); d.append(c, h); $('#swaps').append(d);
   chips(c, s.clips.map(id => nice(M.clips[id].cat)), i => { drop(h); h.append(clip(s.clips[i], { crops: true })); });
