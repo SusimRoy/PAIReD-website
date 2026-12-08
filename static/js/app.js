@@ -135,3 +135,4 @@ go(0);
   });
   $('#p-table').innerHTML = `<table class="data compact"><thead><tr><th class="l">Method</th><th class="l">Backbone</th>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;
 })();
+$('#copy').onclick = e => navigator.clipboard.writeText($('#bib').textContent).then(() => { e.target.textContent = 'Copied'; setTimeout(() => e.target.textContent = 'Copy', 1500); });
